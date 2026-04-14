@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surf Session Simulator</title>
+    <style>
+        :root {
+            --navy: #07283f;
+            --teal: #0c6c86;
+            --aqua: #4bc3d3;
+            --sand: #f4d7a1;
+            --foam: #f7fcff;
+            --sunset: #ff8a5b;
+            --shadow: rgba(7, 40, 63, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Trebuchet MS", Verdana, sans-serif;
+            color: var(--navy);
+            background:
+                radial-gradient(circle at top left, rgba(255, 255, 255, 0.65), transparent 28%),
+                linear-gradient(180deg, #7ad8ea 0%, #d7f5fb 35%, #fff8ef 100%);
+        }
+
+        .shell {
+            width: min(1100px, calc(100% - 2rem));
+            margin: 0 auto;
+            padding: 1rem 0 2.5rem;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .topbar a {
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .hero {
+            padding: 2rem;
+            border-radius: 28px;
+            background:
+                linear-gradient(140deg, rgba(7, 40, 63, 0.9), rgba(12, 108, 134, 0.85)),
+                linear-gradient(180deg, #0c6c86, #4bc3d3);
+            color: var(--foam);
+            box-shadow: 0 20px 50px var(--shadow);
+        }
+
+        .hero h1 {
+            margin: 0 0 0.75rem;
+            font-size: clamp(2.4rem, 6vw, 4.6rem);
+            line-height: 0.95;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .hero p {
+            max-width: 720px;
+            line-height: 1.7;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1.3fr 0.9fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: 0 16px 40px var(--shadow);
+        }
+
+        .forecast-grid,
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .metric {
+            padding: 1rem;
+            border-radius: 18px;
+            background: linear-gradient(180deg, #edf9fc, #ffffff);
+            border: 1px solid rgba(12, 108, 134, 0.14);
+        }
+
+        .metric-label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #27657c;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .metric-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .controls {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .control-block {
+            padding: 1rem;
+            border-radius: 18px;
+            background: #f8fdff;
+            border: 1px solid rgba(7, 40, 63, 0.08);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        select,
+        button {
+            width: 100%;
+            border: 0;
+            border-radius: 14px;
+            padding: 0.9rem 1rem;
+            font: inherit;
+        }
+
+        select {
+            background: #eaf8fb;
+            color: var(--navy);
+        }
+
+        .button-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        button {
+            background: var(--teal);
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform 120ms ease, opacity 120ms ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        button.secondary {
+            background: var(--sunset);
+        }
+
+        button.ghost {
+            background: var(--sand);
+            color: var(--navy);
+        }
+
+        .status {
+            margin-top: 1rem;
+            padding: 1rem;
+            min-height: 112px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, #082d45, #0c5f7a);
+            color: var(--foam);
+            line-height: 1.7;
+        }
+
+        .status strong {
+            color: #ffd89a;
+        }
+
+        .stats-grid .metric {
+            background: linear-gradient(180deg, #fff8ec, #ffffff);
+        }
+
+        .tips {
+            margin: 1rem 0 0;
+            padding-left: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .footer-note {
+            margin-top: 1.25rem;
+            text-align: center;
+            color: #225569;
+        }
+
+        @media (max-width: 860px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .button-row,
+            .forecast-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <div class="topbar">
+            <a href="scratch.html">Back to Scratch Page</a>
+            <a href="index.html">Professional Home</a>
+        </div>
+
+        <section class="hero">
+            <h1>Surf Session Simulator</h1>
+            <p>
+                Build the best day you can on the water. Each round gives you a new forecast, and you choose
+                the board and move that make the most sense. Clean choices build momentum, while reckless ones
+                can wipe out your whole session.
+            </p>
+        </section>
+
+        <div class="layout">
+            <section class="panel">
+                <h2>Today's Break</h2>
+                <div class="forecast-grid">
+                    <div class="metric">
+                        <span class="metric-label">Wave Height</span>
+                        <span class="metric-value" id="waveHeight">4.5 ft</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Wind</span>
+                        <span class="metric-value" id="windCondition">Offshore</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Tide</span>
+                        <span class="metric-value" id="tideLevel">Mid Tide</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Crowd</span>
+                        <span class="metric-value" id="crowdLevel">Moderate</span>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <div class="control-block">
+                        <label for="boardChoice">Choose your board</label>
+                        <select id="boardChoice">
+                            <option value="longboard">Longboard</option>
+                            <option value="shortboard">Shortboard</option>
+                            <option value="fish">Fish</option>
+                        </select>
+                    </div>
+
+                    <div class="control-block">
+                        <label>Choose your move</label>
+                        <div class="button-row">
+                            <button type="button" data-action="paddle">Paddle Out</button>
+                            <button type="button" class="secondary" data-action="wait">Wait It Out</button>
+                            <button type="button" class="ghost" data-action="relocate">Switch Break</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status" id="statusBox">
+                    <strong>Session briefing:</strong> The ocean is waking up. Read the forecast, trust your
+                    instincts, and see if you can string together a legendary day.
+                </div>
+
+                <p class="footer-note">
+                    Reach 18 points before round 6 to earn a "golden hour" session.
+                </p>
+            </section>
+
+            <aside class="panel">
+                <h2>Session Stats</h2>
+                <div class="stats-grid">
+                    <div class="metric">
+                        <span class="metric-label">Round</span>
+                        <span class="metric-value" id="roundCount">1</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Score</span>
+                        <span class="metric-value" id="scoreCount">0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Best Streak</span>
+                        <span class="metric-value" id="streakCount">0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Wipeouts</span>
+                        <span class="metric-value" id="wipeoutCount">0</span>
+                    </div>
+                </div>
+
+                <ul class="tips">
+                    <li>Longboards thrive in smaller, softer waves.</li>
+                    <li>Shortboards shine when the swell gets steeper and faster.</li>
+                    <li>Waiting can pay off when conditions are messy or the crowd is brutal.</li>
+                    <li>Switching breaks helps when wind and tide make the lineup unfriendly.</li>
+                </ul>
+
+                <button type="button" id="nextForecast">Generate New Forecast</button>
+                <button type="button" class="secondary" id="resetGame">Reset Session</button>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        const conditions = {
+            waveHeight: ["2.5 ft", "3.5 ft", "4.5 ft", "5.5 ft", "6.5 ft"],
+            windCondition: ["Offshore", "Cross-shore", "Onshore"],
+            tideLevel: ["Low Tide", "Mid Tide", "High Tide"],
+            crowdLevel: ["Light", "Moderate", "Heavy"]
+        };
+
+        const state = {
+            round: 1,
+            score: 0,
+            streak: 0,
+            bestStreak: 0,
+            wipeouts: 0,
+            current: {}
+        };
+
+        const refs = {
+            waveHeight: document.getElementById("waveHeight"),
+            windCondition: document.getElementById("windCondition"),
+            tideLevel: document.getElementById("tideLevel"),
+            crowdLevel: document.getElementById("crowdLevel"),
+            roundCount: document.getElementById("roundCount"),
+            scoreCount: document.getElementById("scoreCount"),
+            streakCount: document.getElementById("streakCount"),
+            wipeoutCount: document.getElementById("wipeoutCount"),
+            statusBox: document.getElementById("statusBox"),
+            boardChoice: document.getElementById("boardChoice")
+        };
+
+        function randomItem(items) {
+            return items[Math.floor(Math.random() * items.length)];
+        }
+
+        function setForecast() {
+            state.current = {
+                waveHeight: randomItem(conditions.waveHeight),
+                windCondition: randomItem(conditions.windCondition),
+                tideLevel: randomItem(conditions.tideLevel),
+                crowdLevel: randomItem(conditions.crowdLevel)
+            };
+
+            Object.keys(state.current).forEach((key) => {
+                refs[key].textContent = state.current[key];
+            });
+        }
+
+        function updateStats() {
+            refs.roundCount.textContent = state.round;
+            refs.scoreCount.textContent = state.score;
+            refs.streakCount.textContent = state.bestStreak;
+            refs.wipeoutCount.textContent = state.wipeouts;
+        }
+
+        function evaluateChoice(action, board) {
+            let points = 0;
+            const notes = [];
+            const wave = parseFloat(state.current.waveHeight);
+
+            if (board === "longboard" && wave <= 4.5) {
+                points += 3;
+                notes.push("The longboard glides beautifully on softer waves.");
+            } else if (board === "shortboard" && wave >= 5.5) {
+                points += 3;
+                notes.push("Your shortboard fits the punchier swell.");
+            } else if (board === "fish" && wave >= 3.5 && wave <= 5.5) {
+                points += 3;
+                notes.push("The fish feels lively in these playful conditions.");
+            } else {
+                points -= 1;
+                notes.push("Your board choice makes the lineup harder than it needs to be.");
+            }
+
+            if (action === "paddle") {
+                if (state.current.windCondition === "Offshore") {
+                    points += 3;
+                    notes.push("Paddling out now pays off with clean faces.");
+                } else if (state.current.windCondition === "Onshore") {
+                    points -= 2;
+                    notes.push("The wind chops up the face and costs you rhythm.");
+                } else {
+                    points += 1;
+                    notes.push("You manage to find a few workable shoulders.");
+                }
+            }
+
+            if (action === "wait") {
+                if (state.current.crowdLevel === "Heavy" || state.current.windCondition === "Onshore") {
+                    points += 2;
+                    notes.push("Patience saves your energy until the window improves.");
+                } else {
+                    points -= 1;
+                    notes.push("You may have played it a little too safe.");
+                }
+            }
+
+            if (action === "relocate") {
+                if (state.current.tideLevel === "Low Tide" || state.current.windCondition === "Onshore") {
+                    points += 2;
+                    notes.push("Switching breaks helps you escape weak conditions.");
+                } else {
+                    points += 0;
+                    notes.push("The move gives you a reset, but not a big advantage.");
+                }
+            }
+
+            if (state.current.crowdLevel === "Heavy" && action === "paddle") {
+                points -= 1;
+                notes.push("The crowded lineup forces you to battle for waves.");
+            }
+
+            if (points <= 0) {
+                state.wipeouts += 1;
+                state.streak = 0;
+                notes.push("It ends as a tough round and feels a bit like a wipeout.");
+            } else {
+                state.score += points;
+                state.streak += 1;
+                state.bestStreak = Math.max(state.bestStreak, state.streak);
+                notes.push("You finish the round with momentum.");
+            }
+
+            state.round += 1;
+            refs.statusBox.innerHTML = "<strong>Round report:</strong> " + notes.join(" ");
+
+            if (state.round > 6) {
+                const finale = state.score >= 18
+                    ? "Golden hour! You timed the ocean perfectly and built an unforgettable session."
+                    : "Session over. You found some good moments, but the ocean still has more to teach.";
+                refs.statusBox.innerHTML += " <strong>" + finale + "</strong>";
+            }
+
+            updateStats();
+        }
+
+        function resetGame() {
+            state.round = 1;
+            state.score = 0;
+            state.streak = 0;
+            state.bestStreak = 0;
+            state.wipeouts = 0;
+            setForecast();
+            updateStats();
+            refs.statusBox.innerHTML = "<strong>Session briefing:</strong> Fresh wax, fresh conditions, fresh start.";
+        }
+
+        document.querySelectorAll("[data-action]").forEach((button) => {
+            button.addEventListener("click", () => {
+                if (state.round > 6) {
+                    refs.statusBox.innerHTML = "<strong>Session closed:</strong> Reset the game to paddle out again.";
+                    return;
+                }
+
+                evaluateChoice(button.dataset.action, refs.boardChoice.value);
+                if (state.round <= 6) {
+                    setForecast();
+                    updateStats();
+                }
+            });
+        });
+
+        document.getElementById("nextForecast").addEventListener("click", () => {
+            if (state.round > 6) {
+                refs.statusBox.innerHTML = "<strong>Session closed:</strong> Reset the game to start a new day.";
+                return;
+            }
+
+            setForecast();
+            refs.statusBox.innerHTML = "<strong>Forecast updated:</strong> The conditions shifted. Re-read the break and choose your next move.";
+        });
+
+        document.getElementById("resetGame").addEventListener("click", resetGame);
+
+        setForecast();
+        updateStats();
+    </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+body.surf-professional {
+    background: linear-gradient(180deg, #d9f3ff 0%, #f5fbff 45%, #fff8ef 100%) !important;
+    color: #083d4d;
+    font-family: "Libre Baskerville", Georgia, serif;
+}
+
+.surf-professional .surf-nav-shell {
+    background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.8), transparent 28%),
+        linear-gradient(135deg, #0f6e8c 0%, #39a0c8 48%, #8dd8f8 100%);
+    box-shadow: 0 18px 45px rgba(8, 61, 77, 0.14);
+}
+
+.surf-professional .surf-brand,
+.surf-professional .navbar .nav-link {
+    font-family: "Bebas Neue", Arial, sans-serif;
+    letter-spacing: 0.06em;
+}
+
+.surf-professional .surf-brand span,
+.surf-professional .navbar .nav-link {
+    color: #f7fdff !important;
+}
+
+.surf-professional .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.65);
+}
+
+.surf-professional .surf-hero-shell {
+    padding-top: 2.5rem !important;
+}
+
+.surf-professional .surf-copy-panel {
+    padding: 2rem;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 18px 45px rgba(8, 61, 77, 0.14);
+}
+
+.surf-professional .surf-photo-frame {
+    overflow: hidden;
+    border-radius: 2.2rem;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.08)),
+        linear-gradient(135deg, #0f6e8c 0%, #39a0c8 48%, #8dd8f8 100%);
+    box-shadow:
+        0 24px 60px rgba(8, 61, 77, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.surf-professional .surf-photo-frame .profile-img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: center 24%;
+    left: 0;
+    bottom: 0;
+    transform: none;
+    filter: saturate(1.03) contrast(1.02);
+}
+
+.surf-professional .surf-photo-frame .dots-1,
+.surf-professional .surf-photo-frame .dots-2,
+.surf-professional .surf-photo-frame .dots-3,
+.surf-professional .surf-photo-frame .dots-4 {
+    opacity: 0.35;
+}
+
+.surf-professional .surf-badge {
+    background: #083d4d !important;
+}
+
+.surf-professional .text-muted {
+    color: #3d6270 !important;
+}
+
+.surf-professional h1,
+.surf-professional h2,
+.surf-professional h3,
+.surf-professional .display-3,
+.surf-professional .display-5 {
+    font-family: "Bebas Neue", Arial, sans-serif;
+    letter-spacing: 0.04em;
+}
+
+.surf-professional .text-gradient {
+    background: linear-gradient(135deg, #0a5670 0%, #1e87a8 50%, #f4a261 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.surf-professional .btn-primary {
+    background: #ffd166;
+    border-color: #ffd166;
+    color: #083d4d;
+}
+
+.surf-professional .btn-primary:hover,
+.surf-professional .btn-primary:focus {
+    background: #f4c24e;
+    border-color: #f4c24e;
+    color: #083d4d;
+}
+
+.surf-professional .btn-outline-dark {
+    border-color: #0b5f7a;
+    color: #0b5f7a;
+}
+
+.surf-professional .btn-outline-dark:hover,
+.surf-professional .btn-outline-dark:focus {
+    background: #0b5f7a;
+    border-color: #0b5f7a;
+    color: #ecfbff;
+}
+
+.surf-professional .surf-section-shell {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.surf-professional .surf-content-card {
+    padding: 2rem;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 18px 45px rgba(8, 61, 77, 0.14);
+}
+
+.surf-professional .card {
+    border-radius: 22px !important;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 18px 45px rgba(8, 61, 77, 0.14) !important;
+}
+
+.surf-professional .bg-light {
+    background: #eff9fc !important;
+}
+
+.surf-professional .feature {
+    background: linear-gradient(135deg, #0f6e8c 0%, #39a0c8 55%, #8dd8f8 100%) !important;
+}
+
+.surf-professional .surf-footer-shell {
+    padding-left: 5vw;
+    padding-right: 5vw;
+    background: transparent !important;
+}
+
+.surf-professional .surf-footer-card {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+    border-radius: 22px;
+    background: #083d4d;
+    color: #f5fcff;
+    box-shadow: 0 18px 45px rgba(8, 61, 77, 0.14);
+}
+
+.surf-professional .surf-footer-card a,
+.surf-professional .surf-footer-card .small {
+    color: #f5fcff !important;
+}
+
+@media (max-width: 760px) {
+    .surf-professional .surf-copy-panel,
+    .surf-professional .surf-content-card {
+        padding: 1.5rem;
+    }
+}
